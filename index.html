@@ -13,8 +13,28 @@ footer{color:#888;font-size:12px;margin-top:24px}
 <img src="logo.png" alt="The AI Shortcut logo">
 <h1>The AI Shortcut</h1>
 <p>Practical AI tools, tested honestly.</p>
-<!-- LINKS: newest first. Claude updates this list in /publish. -->
-<a class="btn" href="https://try.elevenlabs.io/rcawoeq08fiy">ElevenLabs<small>The AI voice from my reels (free plan to start)</small></a>
-<a class="btn" href="https://www.youtube.com/@alphaadvice-bw4zp">More AI shortcuts on YouTube</a>
+<!-- LINKS: newest first. Claude updates this list in /publish. Every button needs its own data-tap name, or its taps are not counted. -->
+<a class="btn" data-tap="elevenlabs" href="https://try.elevenlabs.io/rcawoeq08fiy">ElevenLabs<small>The AI voice from my reels (free plan to start)</small></a>
+<a class="btn" data-tap="youtube-channel" href="https://www.youtube.com/@alphaadvice-bw4zp">More AI shortcuts on YouTube</a>
 <footer>Some links are affiliate links. I may earn a commission at no extra cost to you.</footer>
-</main></body></html>
+</main>
+<script>
+// Anonymous counting with GoatCounter (no cookies). Where the visitor came from:
+// ?from=youtube or ?from=tiktok in the link wins, then the referrer or in-app browser.
+(function () {
+  var from = (new URLSearchParams(location.search).get('from') || '').toLowerCase()
+  var ref = document.referrer, ua = navigator.userAgent
+  if (from !== 'youtube' && from !== 'tiktok') {
+    from = /youtube/i.test(ref) ? 'youtube'
+      : /tiktok/i.test(ref) || /tiktok|musical_ly|bytedance|trill/i.test(ua) ? 'tiktok'
+      : 'other'
+  }
+  window.goatcounter = { path: '/from-' + from, title: 'Links page, from ' + from }
+  document.querySelectorAll('a[data-tap]').forEach(function (a) {
+    a.dataset.goatcounterClick = 'tap-' + a.dataset.tap + '-' + from
+    a.dataset.goatcounterTitle = 'Tap ' + a.dataset.tap + ', from ' + from
+  })
+})()
+</script>
+<script data-goatcounter="https://theaishortcut.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
